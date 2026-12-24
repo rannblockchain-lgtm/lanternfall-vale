@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Vale — an open world errand</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="quest-plaque" class="plaque hidden">
+    <div id="quest-kicker">THE LANTERN ROAD</div>
+    <div id="quest-title">Light the village lanterns</div>
+    <div id="quest-text">Press E beside each lantern post.</div>
+    <div id="quest-progress"></div>
+  </div>
+
+  <div id="compass" class="hidden"><div id="compass-strip"></div><div id="compass-needle"></div></div>
+
+  <div id="minimap-wrap" class="hidden">
+    <canvas id="minimap" width="232" height="174"></canvas>
+    <div id="minimap-label">EMBERFALL VALE · TAB FOR MAP</div>
+  </div>
+
+  <div id="status" class="plaque hidden">
+    <div id="stamina-row"><span>STAMINA</span><div id="stamina-bar"><div id="stamina-fill"></div></div></div>
+    <div id="status-line"><span id="motes">✦ 0 / 14 ember motes</span><span id="clock">dusk · 0:00</span></div>
+    <div id="controls-hint">WASD / click — walk · SHIFT — run · E — talk &amp; use · F — pony</div>
+  </div>
+
+  <div id="dialogue" class="plaque hidden">
+    <div id="dialogue-speaker">Elder Maren</div>
+    <div id="dialogue-text"></div>
+    <div id="dialogue-next">E ▸</div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <div id="bigmap" class="hidden">
+    <canvas id="bigmap-canvas" width="1024" height="768"></canvas>
+    <div id="bigmap-hint">TAB / ESC — close the map</div>
+  </div>
+
+  <div id="title-screen">
+    <div id="title-card">
+      <div id="title-kicker">AN OPEN WORLD ERRAND IN ONE PAINTED VALLEY</div>
+      <h1>Lanternfall Vale</h1>
+      <p id="title-story">Tonight the vale lights its lanterns for the first frost. You are Wren,
+      the lantern-keeper's runner: cross the river, climb to the shrine, brave the old ruins,
+      and bring the Star Relic home before full dark — on foot, or on Biscuit the pony.</p>
+      <div id="title-controls">
+        <span><b>WASD / click</b> walk</span><span><b>Shift</b> run</span>
+        <span><b>E</b> talk &amp; use</span><span><b>F</b> ride Biscuit</span>
+        <span><b>Tab</b> map</span><span><b>M</b> sound</span><span><b>R</b> restart</span>
+      </div>
+      <button id="start-button">Begin at dusk ▸</button>
+      <div id="title-foot">Five errands · five landmarks · fourteen ember motes hidden on the road</div>
+    </div>
+  </div>
+
+  <div id="win-screen" class="hidden">
+    <div id="win-card">
+      <div id="win-kicker">THE LANTERNS ARE LIT</div>
+      <h2 id="win-title">First Frost Festival</h2>
+      <p id="win-text"></p>
+      <div id="win-stats"></div>
+      <div id="win-grade"></div>
+      <button id="again-button">Walk the road again ▸</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

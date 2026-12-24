@@ -1,0 +1,73 @@
+/* Lanternfall Vale — painted-valley HUD: parchment plaques, brass trim, serif type. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0b141c; height: 100%; overflow: hidden; }
+body { font-family: Georgia, "Times New Roman", serif; color: #f3e5c3; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; top: 50%; transform: translateY(-50%); box-shadow: 0 0 90px rgba(0,0,0,.85); }
+canvas#game { display: block; width: 1280px; height: 720px; background: #16222b; }
+.hidden { display: none !important; }
+
+.plaque {
+  position: absolute; background: linear-gradient(160deg, rgba(38,28,18,.92), rgba(22,16,11,.94));
+  border: 1px solid rgba(216,164,65,.55); border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.55), inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 24px rgba(216,164,65,.08);
+  padding: 12px 16px; pointer-events: none;
+}
+#quest-plaque { top: 18px; left: 18px; width: 318px; }
+#quest-kicker { font-size: 10px; letter-spacing: 3px; color: #d8a441; }
+#quest-title { font-size: 21px; margin: 3px 0 4px; color: #ffe9b8; }
+#quest-text { font-size: 13.5px; line-height: 1.45; color: #e8d9b5; }
+#quest-progress { margin-top: 7px; font-size: 15px; letter-spacing: 4px; color: #ffb84d; }
+
+#compass { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 340px; height: 30px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(20,15,10,.78), rgba(20,15,10,.55)); border: 1px solid rgba(216,164,65,.4); border-radius: 15px; pointer-events: none; }
+#compass-strip { position: absolute; top: 5px; left: 0; white-space: nowrap; font-size: 13px; letter-spacing: 2px; color: #e8d9b5; }
+#compass-strip b { color: #ffb84d; font-weight: normal; }
+#compass-needle { position: absolute; left: 50%; top: 0; width: 2px; height: 30px; background: #ffb84d; box-shadow: 0 0 8px #ffb84d; }
+
+#minimap-wrap { position: absolute; top: 18px; right: 18px; pointer-events: none; text-align: center; }
+#minimap { border: 2px solid rgba(216,164,65,.65); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.6); display: block; }
+#minimap-label { margin-top: 5px; font-size: 10px; letter-spacing: 2.5px; color: #e8d9b5; text-shadow: 0 1px 4px #000; }
+
+#status { left: 18px; bottom: 18px; width: 318px; }
+#stamina-row { display: flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 2.5px; color: #d8a441; }
+#stamina-bar { flex: 1; height: 9px; background: rgba(0,0,0,.55); border: 1px solid rgba(216,164,65,.45); border-radius: 5px; overflow: hidden; }
+#stamina-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #b97e26, #ffc65c); transition: width .12s linear; }
+#status-line { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13.5px; color: #ffe9b8; }
+#controls-hint { margin-top: 6px; font-size: 11px; color: rgba(232,217,181,.75); letter-spacing: .4px; }
+
+#dialogue { left: 50%; transform: translateX(-50%); bottom: 26px; width: 640px; padding: 14px 20px 12px; }
+#dialogue-speaker { font-size: 11px; letter-spacing: 3px; color: #ffb84d; text-transform: uppercase; }
+#dialogue-text { font-size: 17.5px; line-height: 1.5; margin-top: 4px; color: #fdf3d8; }
+#dialogue-next { text-align: right; font-size: 12px; color: rgba(255,184,77,.85); margin-top: 2px; }
+
+#toast { position: absolute; top: 118px; left: 50%; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(160deg, rgba(58,38,16,.95), rgba(34,22,10,.95)); border: 1px solid #d8a441; border-radius: 999px;
+  padding: 9px 26px; font-size: 16px; color: #ffe9b8; box-shadow: 0 8px 30px rgba(0,0,0,.6); white-space: nowrap; }
+
+#bigmap { position: absolute; inset: 0; background: rgba(6,10,14,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+#bigmap-canvas { border: 3px solid rgba(216,164,65,.8); border-radius: 12px; box-shadow: 0 18px 70px rgba(0,0,0,.8); width: 896px; height: 672px; }
+#bigmap-hint { font-size: 12px; letter-spacing: 2.5px; color: #e8d9b5; }
+
+#title-screen, #win-screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+#title-screen { background: url("../assets/valley-vista.jpg") center / cover no-repeat; }
+#title-screen::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(5,10,16,.55) 100%); }
+#win-screen { background: rgba(5,9,15,.45); }
+#title-card, #win-card { position: relative; z-index: 2; width: 640px; text-align: center; padding: 34px 48px 28px;
+  background: linear-gradient(165deg, rgba(30,22,14,.88), rgba(16,12,8,.92)); border: 1px solid rgba(216,164,65,.7); border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.75), inset 0 0 40px rgba(216,164,65,.07); }
+#title-kicker, #win-kicker { font-size: 10.5px; letter-spacing: 3.5px; color: #d8a441; }
+#title-card h1 { font-size: 58px; font-weight: normal; letter-spacing: 1px; color: #ffeec2; margin: 8px 0 10px; text-shadow: 0 3px 18px rgba(255,150,40,.35); }
+#win-card h2 { font-size: 40px; font-weight: normal; color: #ffeec2; margin: 8px 0 10px; }
+#title-story, #win-text { font-size: 15.5px; line-height: 1.6; color: #ecdcb8; }
+#title-controls { display: flex; flex-wrap: wrap; gap: 7px 16px; justify-content: center; margin: 18px 0 20px; font-size: 12.5px; color: rgba(236,220,184,.85); }
+#title-controls b { color: #ffc65c; font-weight: normal; }
+button { font-family: inherit; font-size: 18px; letter-spacing: 1px; cursor: pointer; color: #2a1a08;
+  background: linear-gradient(180deg, #ffd98a, #e8a83e); border: 1px solid #9a6a1e; border-radius: 999px; padding: 12px 38px;
+  box-shadow: 0 6px 24px rgba(232,168,62,.45); }
+button:hover { background: linear-gradient(180deg, #ffe7ae, #f4b84e); }
+#title-foot { margin-top: 16px; font-size: 11.5px; letter-spacing: 1.5px; color: rgba(236,220,184,.65); }
+#win-stats { display: flex; gap: 14px; justify-content: center; margin: 18px 0 6px; }
+#win-stats div { background: rgba(0,0,0,.4); border: 1px solid rgba(216,164,65,.45); border-radius: 10px; padding: 10px 18px; }
+#win-stats b { display: block; font-size: 24px; color: #ffc65c; font-weight: normal; }
+#win-stats span { font-size: 10px; letter-spacing: 2px; color: rgba(236,220,184,.8); }
+#win-grade { font-size: 20px; color: #ffe9b8; margin: 12px 0 20px; }
