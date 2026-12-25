@@ -9,6 +9,12 @@ export function initAudio() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
     pad(); scheduleMelody();
+    // Rest the pad and melody while the tab is hidden; wake them on return.
+    document.addEventListener("visibilitychange", () => {
+      if (!ctx) return;
+      if (document.hidden) ctx.suspend();
+      else if (!muted) ctx.resume();
+    });
   } catch { /* sound is a garnish, never a blocker */ }
 }
 export function toggleMute() {
